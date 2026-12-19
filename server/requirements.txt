@@ -1,0 +1,14 @@
+# Python 3.10 or 3.11.
+# On a machine with an NVIDIA GPU, install PyTorch with CUDA first, as the thesis code does:
+#   pip install torch==2.1.0+cu121 --index-url https://download.pytorch.org/whl/cu121
+torch==2.1.0
+numpy==1.26.4
+PyYAML>=6.0
+mediapipe==0.10.21
+protobuf==4.25.9
+fastapi==0.168.3
+uvicorn[standard]==0.58.0
+python-multipart==0.0.37
+# tests only
+pytest>=7
+httpx>=0.27

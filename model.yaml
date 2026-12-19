@@ -1,0 +1,20 @@
+# The one place that says which model the prototype runs.
+# Paths are relative to this file, or absolute.
+
+# Experiment configuration that defines the architecture and the preprocessing.
+# Use the configuration the checkpoint was trained with (Run D and Run E share one architecture).
+config: multimodal/configs/run_d_three_stream_pretrained.yaml
+
+# Trained checkpoint (.pt), as found in outputs/full/runs/Run_<X>/seed<N>/checkpoints/.
+# Empty = placeholder model: same architecture, random weights, predictions are not real.
+checkpoint:
+
+# Text file with the sign names, one per line, in label order (line 1 = class 0).
+# Empty = signs are shown as "Class 0" ... "Class 104".
+labels:
+
+# Frame rate of the FSL-105 training videos. One capture lasts 100 frames / clip_fps seconds.
+clip_fps: 30
+
+# Seconds of "get ready" before a capture starts.
+countdown_seconds: 3

@@ -178,7 +178,7 @@ function Outcome({ info, live, seconds }) {
   if (activity === "countdown") return <Status headline="Get ready" detail={`Signing starts in ${live.count}.`} />;
   if (!result) {
     if (activity === "recording") return <Status headline="Recording" detail="Sign now. A guess appears while you sign." />;
-    if (activity === "analysing") return <Status headline="Analysing" detail={live.sent ? "Finishing the last frames." : "Reading the clip."} />;
+    if (activity === "analysing") return <Status headline="Analysing" detail={live.sent ? `Tracking frame ${live.processed} of ${info.frames}.` : "Reading the clip."} />;
     if (error) return <Status headline="That did not work" detail={error} />;
     return <Status headline="Ready"
                    detail={`Press Space, wait for the count of ${info.countdown_seconds}, then sign once. A capture lasts ${seconds} seconds.`} />;

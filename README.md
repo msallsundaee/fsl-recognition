@@ -25,6 +25,18 @@ If you already cloned without `--recurse-submodules`, run `git submodule update 
 
 Do this on the machine that has the trained checkpoint and the datasets. It is four steps and only `model.yaml` changes.
 
+**Verify these versions first.** The prototype was built on a machine with no dataset and no trained model, so these were assumed, not checked. Tick each one off before trusting any result.
+
+| What | The prototype assumes | Where to check on your machine |
+|---|---|---|
+| MediaPipe | 0.10.21 (pinned in `server/requirements.txt`) | The version that extracted FSL-105. The extraction script writes it into the dataset's extraction report (a JSON file in the dataset folder), under `environment` → `mediapipe`. If it differs, install that version and change the pin. |
+| Holistic settings | `HOLISTIC` in `server/core.py` | The `settings` entry in the same report. They must be equal. |
+| Video frame rate | `clip_fps: 30` in `model.yaml` | Open one FSL-105 source video and read its frame rate. Correct `clip_fps` if it differs. |
+| PyTorch | 2.1.0, as in the thesis `requirements.txt` | `python -c "import torch; print(torch.__version__)"` in the environment that trained the model. |
+| Thesis code commit | the commit `multimodal/` is pinned to | The **Model** panel warns if the checkpoint was trained at a different commit (step 4). |
+
+A different MediaPipe version or different Holistic settings can shift the landmarks slightly, which the model has never seen. The check in step 3 with `--videos` is what shows whether that matters.
+
 **1. Install.** Follow "Run it" above. On a machine with an NVIDIA GPU, install PyTorch with CUDA *before* the requirements file (the command is in the first lines of `server/requirements.txt`). The app uses the GPU when PyTorch can see one, otherwise the CPU.
 
 **2. Point `model.yaml` at the checkpoint.**

@@ -40,20 +40,30 @@ export function useLive(info) {
     const blob = await grab();
     if (s.capturing || s.ws?.readyState !== WebSocket.OPEN) return void s.pending--;
     s.ws.send(blob);
-    s.sent.push(blob);
+    s.sent.push({ blob });
   }, [s, grab]);
 
   // Tracking takes about a tenth of a second, so the graph is drawn on the frame it was measured
   // from. Drawn over the live video it would always trail the hands.
-  const draw = useCallback(async (message, blob) => {
-    const image = blob && (await createImageBitmap(blob));
+  // A capture sends 30 frames a second whether or not the tracker keeps up. On a machine where it
+  // does not, replaying those frames would show the signer in slow motion, so a capture frame that
+  // is already old is not drawn: the canvas is left clear and the live camera shows through.
+  const draw = useCallback(async (message, frame) => {
+    const stale = frame?.at && performance.now() - frame.at > 300;
+    const image = frame && !stale && (await createImageBitmap(frame.blob));
     const canvas = overlay.current;
     if (!canvas) return;
     const w = (canvas.width = canvas.clientWidth * (window.devicePixelRatio || 1));
     const h = (canvas.height = canvas.clientHeight * (window.devicePixelRatio || 1));
     const g = canvas.getContext("2d");
-    if (image) g.drawImage(image, 0, 0, w, h);
-    image?.close();
+    const now = performance.now();
+    if (s.last) s.fps = s.fps * 0.8 + (1000 / (now - s.last)) * 0.2;
+    s.last = now;
+    const points = [...message.manual, ...message.face].filter(([x, y]) => x !== 0 || y !== 0).length;
+    setReadout({ points, fps: Math.round(s.fps) });
+    if (!image) return;
+    g.drawImage(image, 0, 0, w, h);
+    image.close();
     const scale = w / 420; // marks grow with the stage, so they still read on a projector
     const seen = ([x, y]) => x !== 0 || y !== 0;
     const layers = [[message.manual, info.manual_edges, 2.6], [message.face, info.face_edges, 1.3]];
@@ -86,11 +96,6 @@ export function useLive(info) {
         g.stroke();
       }
     }
-    const points = [...message.manual, ...message.face].filter(seen).length;
-    const now = performance.now();
-    if (s.last) s.fps = s.fps * 0.8 + (1000 / (now - s.last)) * 0.2;
-    s.last = now;
-    setReadout({ points, fps: Math.round(s.fps) });
   }, [info, s]);
 
   const connect = useCallback(() => {
@@ -102,8 +107,8 @@ export function useLive(info) {
       const message = JSON.parse(event.data);
       if (message.type === "landmarks") {
         s.pending = Math.max(0, s.pending - 1);
-        const blob = s.sent.shift();
-        s.drawing = s.drawing.then(() => draw(message, blob)); // one at a time, in order
+        const frame = s.sent.shift();
+        s.drawing = s.drawing.then(() => draw(message, frame)); // one at a time, in order
         setTracked(message.tracked);
         if (message.captured) setProcessed(message.captured);
         preview();
@@ -188,7 +193,7 @@ export function useLive(info) {
       if (s.cancel) return stop();
       s.pending++;
       s.ws.send(blob);
-      s.sent.push(blob);
+      s.sent.push({ blob, at: performance.now() });
       setSent(i + 1);
     }
     setActivity("analysing");

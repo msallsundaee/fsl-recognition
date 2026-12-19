@@ -50,7 +50,7 @@ function Screen({ info }) {
 
   const seconds = (info.frames / info.clip_fps).toFixed(1);
   const progress = activity === "recording" ? live.sent / info.frames
-    : activity === "analysing" && live.sent ? 1 : 0;
+    : activity === "analysing" && live.sent ? live.processed / info.frames : 0;
 
   return (
     <>
@@ -79,7 +79,8 @@ function Screen({ info }) {
             <canvas ref={live.overlay} aria-hidden="true" />
             {camera === "ok" && socket === "open" && (
               <p className="readout mono">
-                {activity === "recording" ? `frame ${live.sent} / ${info.frames}`
+                {activity === "recording" ? `recording ${live.sent} / ${info.frames}`
+                  : activity === "analysing" && live.sent ? `replay ${live.processed} / ${info.frames}`
                   : `${live.readout.points} landmarks · ${live.readout.fps} fps`}
               </p>
             )}
@@ -176,31 +177,29 @@ function Tracking({ tracked }) {
 function Outcome({ info, live, seconds }) {
   const { activity, result, error } = live;
   if (activity === "countdown") return <Status headline="Get ready" detail={`Signing starts in ${live.count}.`} />;
+  if (activity === "recording") return <Status headline="Recording" detail={`Sign now. Frame ${live.sent} of ${info.frames}.`} />;
+  if (activity === "analysing") {
+    return <Status headline="Analysing" detail={live.sent ? `Tracking frame ${live.processed} of ${info.frames}.` : "Reading the clip."} />;
+  }
+  if (error) return <Status headline="That did not work" detail={error} />;
   if (!result) {
-    if (activity === "recording") return <Status headline="Recording" detail="Sign now. A guess appears while you sign." />;
-    if (activity === "analysing") return <Status headline="Analysing" detail={live.sent ? `Tracking frame ${live.processed} of ${info.frames}.` : "Reading the clip."} />;
-    if (error) return <Status headline="That did not work" detail={error} />;
     return <Status headline="Ready"
                    detail={`Press Space, wait for the count of ${info.countdown_seconds}, then sign once. A capture lasts ${seconds} seconds.`} />;
   }
 
   const [first, ...others] = result.top;
   const enough = result.frames * 0.6;
-  // A live guess reads the last 100 frames, some from before the count ended, so only a final result is judged.
-  const lost = result.live ? null
-    : result.hand_frames < enough
+  const lost = result.hand_frames < enough
       ? (result.hand_frames ? `Hands were tracked in only ${result.hand_frames} of ${result.frames} frames` : "No hands were tracked")
     : result.face_frames < enough
       ? (result.face_frames ? `The face was tracked in only ${result.face_frames} of ${result.frames} frames` : "No face was tracked")
     : null;
-  const source = result.live ? `Live, frame ${live.processed} of ${info.frames}`
-    // A long file name is cut so the line stays on one row and the button does not move.
-    : result.clip ? `From ${result.clip.length > 28 ? `${result.clip.slice(0, 27)}…` : result.clip}`
+  // A long file name is cut so the line stays on one row and the button does not move.
+  const source = result.clip ? `From ${result.clip.length > 28 ? `${result.clip.slice(0, 27)}…` : result.clip}`
     : `Ranked first of ${info.classes} signs`;
   return (
     <div className="outcome" aria-live="polite">
-      {/* keyed by the sign, so it resolves again only when the top sign changes */}
-      <p className={lost ? "sign quiet" : "sign"} key={first.sign} data-long={first.sign.length > 12 || undefined}>{first.sign}</p>
+      <p className={lost ? "sign quiet" : "sign"} data-long={first.sign.length > 12 || undefined}>{first.sign}</p>
       {lost
         ? <p className="rank poor">{lost}, so this ranking is unreliable. Capture again with your hands and face in view.</p>
         : <p className="rank">{source} · model score <span className="mono">{score(first.score)}</span></p>}
@@ -211,8 +210,7 @@ function Outcome({ info, live, seconds }) {
       </ol>
       {!lost && (
         <p className="facts">
-          {!result.live && `Hands tracked in ${result.hand_frames} of ${result.frames} frames, face in ${result.face_frames}. `}
-          Scores rank the signs; they are not confidence.
+          Hands tracked in {result.hand_frames} of {result.frames} frames, face in {result.face_frames}. Scores rank the signs; they are not confidence.
         </p>
       )}
     </div>

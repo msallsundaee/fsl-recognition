@@ -72,8 +72,7 @@ def test_video_without_a_person_still_runs(blank_video):
     assert len(recognizer.predict(manual, face)) == 5
 
 
-def test_upload_and_live_capture(blank_video, monkeypatch):
-    monkeypatch.setitem(recognizer.settings, "clip_fps", 1)  # blank frames track fast; leave time for a guess
+def test_upload_and_live_capture(blank_video):
     client = TestClient(server_app.app)
     assert client.get("/api/info").json()["frames"] == 100
 
@@ -84,15 +83,12 @@ def test_upload_and_live_capture(blank_video, monkeypatch):
 
     jpeg = cv2.imencode(".jpg", np.zeros((240, 320, 3), np.uint8))[1].tobytes()
     with client.websocket_connect("/ws") as ws:
-        for _ in range(100):  # preview frames; they also fill the window that live guesses read
-            ws.send_bytes(jpeg)
-            assert ws.receive_json()["captured"] is None
+        ws.send_bytes(jpeg)
+        assert ws.receive_json()["captured"] is None  # preview frame, not part of a clip
         ws.send_text("start")
-        for _ in range(100):
+        for _ in range(100):  # the browser sends a recorded clip in one go
             ws.send_bytes(jpeg)
-        replies = [ws.receive_json()]
-        while replies[-1]["type"] != "result" or replies[-1].get("live"):
-            replies.append(ws.receive_json())
-    assert [r["captured"] for r in replies if r["type"] == "landmarks"] == list(range(1, 101))
-    assert any(r.get("live") for r in replies)  # a guess arrived before the capture ended
-    assert replies[-1]["frames"] == 100 and len(replies[-1]["top"]) == 5
+        for count in range(1, 101):
+            assert ws.receive_json()["captured"] == count
+        result = ws.receive_json()
+    assert result["type"] == "result" and result["frames"] == 100 and len(result["top"]) == 5

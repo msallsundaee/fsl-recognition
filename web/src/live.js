@@ -37,20 +37,17 @@ export function useLive(info) {
     const v = video.current;
     if (s.capturing || s.pending > 0 || s.ws?.readyState !== WebSocket.OPEN || !v?.videoWidth) return;
     s.pending++;
-    const blob = await grab();
+    // While a capture is being recorded, follow it with the frame just recorded.
+    const blob = s.clip?.at(-1) ?? (await grab());
     if (s.capturing || s.ws?.readyState !== WebSocket.OPEN) return void s.pending--;
     s.ws.send(blob);
-    s.sent.push({ blob });
+    s.sent.push(blob);
   }, [s, grab]);
 
   // Tracking takes about a tenth of a second, so the graph is drawn on the frame it was measured
   // from. Drawn over the live video it would always trail the hands.
-  // A capture sends 30 frames a second whether or not the tracker keeps up. On a machine where it
-  // does not, replaying those frames would show the signer in slow motion, so a capture frame that
-  // is already old is not drawn: the canvas is left clear and the live camera shows through.
-  const draw = useCallback(async (message, frame) => {
-    const stale = frame?.at && performance.now() - frame.at > 300;
-    const image = frame && !stale && (await createImageBitmap(frame.blob));
+  const draw = useCallback(async (message, blob) => {
+    const image = blob && (await createImageBitmap(blob));
     const canvas = overlay.current;
     if (!canvas) return;
     const w = (canvas.width = canvas.clientWidth * (window.devicePixelRatio || 1));
@@ -107,15 +104,13 @@ export function useLive(info) {
       const message = JSON.parse(event.data);
       if (message.type === "landmarks") {
         s.pending = Math.max(0, s.pending - 1);
-        const frame = s.sent.shift();
-        s.drawing = s.drawing.then(() => draw(message, frame)); // one at a time, in order
+        const blob = s.sent.shift();
+        s.drawing = s.drawing.then(() => draw(message, blob)); // one at a time, in order
         setTracked(message.tracked);
         if (message.captured) setProcessed(message.captured);
         preview();
       } else if (message.type === "result") {
-        if (!s.capturing) return; // a guess from a capture that was cancelled
         setResult(message);
-        if (message.live) return; // a running guess; the capture goes on
         s.capturing = s.busy = false;
         s.pending = 0;
         setActivity("idle");
@@ -125,6 +120,7 @@ export function useLive(info) {
     ws.onclose = () => {
       // A capture cannot survive a dropped connection; go back to idle and reconnect.
       s.capturing = s.busy = false;
+      s.clip = null;
       s.cancel = true;
       if (overlay.current) overlay.current.width = 0; // back to the plain camera view
       setActivity("idle");
@@ -163,6 +159,7 @@ export function useLive(info) {
   const stop = useCallback(() => {
     if (s.capturing && s.ws?.readyState === WebSocket.OPEN) s.ws.send("cancel");
     s.capturing = s.busy = false;
+    s.clip = null;
     setActivity("idle");
     preview();
   }, [s, preview]);
@@ -181,22 +178,33 @@ export function useLive(info) {
       await sleep(1000);
       if (s.cancel) return stop();
     }
-    s.capturing = true;
-    s.ws.send("start");
     setActivity("recording");
+    // Recording only keeps the frames. The tracker goes on following the live picture, so the
+    // skeleton stays on the signer however slow the machine is.
     // Frame i is taken at start + i / clip_fps, so a clip always spans the same time as a training video.
+    s.clip = [];
     const interval = 1000 / info.clip_fps;
     const start = performance.now();
     for (let i = 0; i < info.frames; i++) {
       await sleep(Math.max(0, start + i * interval - performance.now()));
       const blob = await grab();
-      if (s.cancel) return stop();
-      s.pending++;
-      s.ws.send(blob);
-      s.sent.push({ blob, at: performance.now() });
+      if (s.cancel || !s.clip) return stop();
+      s.clip.push(blob);
       setSent(i + 1);
     }
+    // Now the recorded frames are tracked one after another, as a dataset video is, and each is
+    // shown with its graph as it is done: a replay of what the model is given.
+    const clip = s.clip;
+    s.clip = null;
+    if (s.ws?.readyState !== WebSocket.OPEN) return stop();
+    s.capturing = true;
     setActivity("analysing");
+    s.ws.send("start");
+    for (const blob of clip) {
+      s.pending++;
+      s.ws.send(blob);
+      s.sent.push(blob);
+    }
   }, [s, info, grab, stop]);
 
   const cancel = useCallback(() => { if (s.busy && !s.uploading) s.cancel = true; }, [s]);

@@ -25,7 +25,7 @@ The demo runs the same landmark extraction, preprocessing and model code as the 
 ## Operating Context
 
 - A defense room: one laptop, a webcam, a projector, room lighting that cannot be controlled, no reliable internet.
-- A capture is one sign: a short countdown, then a fixed window of 100 frames, with running guesses shown while the frames come in and one final prediction at the end.
+- A capture is one sign: a short countdown, then a fixed window of 100 frames recorded while the skeleton stays live, then those frames are tracked in order and one prediction is made.
 - A recorded-clip upload is the fallback when the camera or lighting fails.
 - Built on a Mac with a placeholder model; the trained checkpoint is set in `model.yaml` on a teammate's Windows computer.
 

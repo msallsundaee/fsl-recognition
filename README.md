@@ -17,7 +17,7 @@ pip install -r server/requirements.txt
 python -m server.app
 ```
 
-Open <http://127.0.0.1:8000>, allow the camera, press **Space**, wait for the count, sign once. **Esc** cancels. "Recorded clip" runs the same pipeline on a video file, and is the fallback if the camera fails on the day.
+Open <http://127.0.0.1:8000>, allow the camera, press **Space**, wait for the count, sign once, then wait while it analyses. **Esc** cancels. "Recorded clip" runs the same pipeline on a video file, and is the fallback if the camera fails on the day.
 
 If you already cloned without `--recurse-submodules`, run `git submodule update --init`.
 
@@ -36,6 +36,13 @@ Do this on the machine that has the trained checkpoint and the datasets. It is f
 | Thesis code commit | the commit `multimodal/` is pinned to | The **Model** panel warns if the checkpoint was trained at a different commit (step 4). |
 
 A different MediaPipe version or different Holistic settings can shift the landmarks slightly, which the model has never seen. The check in step 3 with `--videos` is what shows whether that matters.
+
+**Verify the live recording too.** The thesis fits each video to 100 frames by keeping the middle 100 of a longer video, or by adding all-zero frames after a shorter one (methodology chapter, line 177; `fit_frames` in the thesis code). A recorded clip sent through **Recorded clip** goes through that same rule. The live camera does not: it always records exactly 100 frames (3.3 s at 30 fps) straight after the countdown. So:
+
+- a sign longer than 3.3 s is cut off at its end, where the thesis would keep its middle;
+- a sign shorter than 3.3 s is followed by the signer standing still, where the thesis would have zero frames.
+
+Check it with the trained model. Sign a few short and long signs live, then record the same signs as video files and send them through **Recorded clip**, and compare the two rankings. Also look at how long the FSL-105 videos are: if most are about 100 frames, the live window is close; if many are much shorter or longer, the live capture needs a stop key (press Space to start, Space again to stop, then the server applies the thesis rule). That change is small and is not built yet.
 
 **1. Install.** Follow "Run it" above. On a machine with an NVIDIA GPU, install PyTorch with CUDA *before* the requirements file (the command is in the first lines of `server/requirements.txt`). The app uses the GPU when PyTorch can see one, otherwise the CPU.
 
@@ -87,14 +94,27 @@ The preprocessing, graph and model are imported from `multimodal/`, not copied, 
 
 ## How a capture works
 
-1. The browser sends webcam frames to the server and draws the landmarks it gets back (55 body and hand points, 29 face points).
-2. On Space, after the count, the browser sends exactly 100 frames, one every 1/`clip_fps` seconds, so a capture spans the same time as a training clip.
-3. The server runs MediaPipe Holistic with the extraction settings of the thesis, normalises, builds bones, runs the three-stream model and returns the top five.
-4. While those 100 frames come in, the server keeps predicting on the latest 100 frames it has seen and the screen shows that as a live guess. Early guesses still include the moments before the count ended. The final result uses exactly the 100 captured frames, which is the condition the model was evaluated in.
+Before you press anything, the browser sends camera frames to the server one at a time and draws the landmarks it gets back (55 body and hand points, 29 face points) on the frame they were measured from. That is the skeleton you see.
 
-The skeleton is drawn on the frame it was measured from, not on the live video, so it stays on the hands; the picture is therefore a fraction of a second behind the room. One prediction takes about a second on a laptop CPU, so a laptop shows two or three guesses per capture. A GPU shows many more.
+1. **Space.** A count of `countdown_seconds`.
+2. **Recording, 3.3 seconds.** The browser keeps exactly 100 frames, one every 1/`clip_fps` seconds, so a capture spans the same time as a training clip. Nothing is analysed yet: the tracker goes on following the live picture, so the skeleton stays on the signer and the picture stays live on any machine.
+3. **Analysing.** The 100 recorded frames go to the server. The tracker restarts, as it does for each dataset video, and tracks them one after another with the extraction settings of the thesis. The screen replays each frame with its landmarks as it is done and counts "Tracking frame N of 100".
+4. **Result.** The landmarks are normalised, bones are built, the three-stream model runs once, and the top five signs appear.
+
+Every one of the 100 frames is tracked, in order, by one tracker. Nothing is skipped or filled in, on a slow machine or a fast one.
 
 The numbers beside the signs are model scores (softmax shares). They rank the signs; they are not calibrated confidence, and the screen says so.
+
+## Speed: what to expect and what to report
+
+The wait in step 3 is the tracker's speed on that machine and nothing else: 100 frames times the time to track one frame, plus about a second for the model on a CPU (much less on a GPU).
+
+| Machine | Tracking one frame | Wait after signing |
+|---|---|---|
+| 2018 six-core laptop, CPU only (where this was built) | 60 to 110 ms | 6 to 11 s |
+| Your machine | read the "fps" number at the top left of the camera while idle | about 100 divided by that number, in seconds |
+
+The idle picture is redrawn each time a frame is tracked, so on a slow machine it looks choppy (8 to 12 fps here) though the skeleton stays on the hands. If the wait is too long on the demo machine, close other heavy programs first; one stuck background job cost more than half the speed while this was being built. Please report the fps number and the wait back to the team.
 
 ## Working on it
 
@@ -109,4 +129,5 @@ Commit `web/dist` together with the `web/src` change that produced it.
 
 - Nothing has been run with a trained checkpoint. Checkpoint loading uses the thesis loader but is untested here.
 - `clip_fps: 30` and the MediaPipe version (0.10.21) are assumptions; confirm both against how FSL-105 was extracted.
+- The live recording is a fixed 3.3 s window, not the thesis rule for longer or shorter videos. See "Verify the live recording too" in the handoff.
 - Live accuracy is unknown. The reported test accuracy is for dataset videos, and a webcam in a different room with a different signer is harder. Do not quote the test accuracy as the prototype's accuracy.

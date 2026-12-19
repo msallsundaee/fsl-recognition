@@ -1,11 +1,9 @@
-"""Local web server: live capture with running guesses over a WebSocket, recorded-clip upload, and the interface files.
+"""Local web server: live capture over a WebSocket, recorded-clip upload, and the interface files.
 
 Run from the repository root:  python -m server.app   then open http://127.0.0.1:8000
 """
 import asyncio
 import tempfile
-import time
-from collections import deque
 from pathlib import Path
 
 import cv2
@@ -39,13 +37,6 @@ def clip_result(manual, face):
                 hand_frames=seen(manual[:, :, 13:]), face_frames=seen(face))
 
 
-def window_result(entries):
-    """Prediction for a run of (manual, face) frames, and the seconds it took."""
-    began = time.perf_counter()
-    result = clip_result(stack([m for m, _ in entries]), stack([f for _, f in entries]))
-    return result, time.perf_counter() - began
-
-
 @app.get("/api/info")
 def info():
     s = recognizer.settings
@@ -73,16 +64,15 @@ async def live(ws: WebSocket):
     """Binary message = one JPEG frame; the reply is its landmarks.
 
     Text "start" begins a capture: the tracker restarts (as it does for each
-    dataset video) and the next ``frames`` frames form the clip, then a result
-    is sent. While those frames come in, the last ``frames`` frames seen are
-    predicted over and over and sent as ``live`` results, so the screen shows a
-    guess while the person is still signing. Text "cancel" abandons a capture.
+    dataset video) and the next ``frames`` frames form the clip, tracked one
+    after another exactly as a dataset video is, then one result is sent. The
+    browser records those frames first and sends them when the signer is done,
+    so until then the tracker stays free to follow the live picture. Text
+    "cancel" abandons a capture.
     """
     await ws.accept()
     holistic = new_holistic()
-    recent = deque(maxlen=recognizer.frames)  # the latest frames, captured or not
-    captured = None  # None while previewing, else the number of frames in this capture so far
-    guess, cost = None, 1.0  # the running live prediction, and the seconds the last one took
+    clip = None  # None while previewing, a list of (manual, face) while a capture is tracked
     try:
         while True:
             message = await ws.receive()
@@ -90,10 +80,10 @@ async def live(ws: WebSocket):
                 break
             if message.get("text") == "start":
                 await asyncio.to_thread(holistic.reset)
-                captured, guess = 0, None
+                clip = []
                 continue
             if message.get("text") == "cancel":
-                captured = None
+                clip = None
                 continue
             if message.get("bytes") is None:
                 continue
@@ -101,31 +91,17 @@ async def live(ws: WebSocket):
             if frame is None:
                 continue
             manual, face = await asyncio.to_thread(frame_landmarks, holistic, frame)
-            recent.append((manual, face))
-            if captured is not None:
-                captured += 1
+            if clip is not None:
+                clip.append((manual, face))
             h, w = frame.shape[:2]
             await ws.send_json(dict(type="landmarks", tracked=presence(manual, face),
                                     manual=(manual[:, :2] / (w, h)).round(4).tolist(),
                                     face=(face[:, :2] / (w, h)).round(4).tolist(),
-                                    captured=captured))
-            if captured is None:
-                continue
-            if guess and guess.done():
-                result, cost = guess.result()
-                guess = None
-                await ws.send_json(dict(type="result", live=True, **result))
-            left = recognizer.frames - captured
-            if left == 0:
-                captured = None
-                if guess:
-                    await guess  # let it finish first; two predictions at once only slow each other
-                # recent now holds exactly this capture's frames
-                await ws.send_json(dict(type="result", **(await asyncio.to_thread(window_result, list(recent)))[0]))
-            elif guess is None and len(recent) == recent.maxlen and left / recognizer.settings["clip_fps"] > cost:
-                # A guess reads the last 100 frames, so early ones still include the moments before the
-                # count ended. It is started only if it can finish before the capture does.
-                guess = asyncio.create_task(asyncio.to_thread(window_result, list(recent)))
+                                    captured=None if clip is None else len(clip)))
+            if clip is not None and len(clip) == recognizer.frames:
+                arrays = stack([m for m, _ in clip]), stack([f for _, f in clip])
+                clip = None
+                await ws.send_json(dict(type="result", **await asyncio.to_thread(clip_result, *arrays)))
     except WebSocketDisconnect:
         pass
     finally:

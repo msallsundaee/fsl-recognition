@@ -23,6 +23,6 @@ FIRST VIEWPORT: 56px header (title, model name, placeholder notice, Recorded cli
 
 FORM: plain modern product interface. seed: none (pinned) — "it needs to be clean and it's just too much right now", "it needs to be like the Apple branding", "it also needs to be like computer vision based".
 
-Signature interaction: Space starts a count, then the stage's progress line fills across exactly 100 frames while the graph stays on the signer; then the recorded frames replay with their graph as they are tracked, and the sign appears. Motion grammar: state changes only, 200ms; one authored moment when the sign name resolves from blur.
+Signature interaction: Space starts a count, then the stage's progress line fills across exactly 100 frames while the graph stays on the signer throughout; the clip is tracked in the background and the sign appears. Motion grammar: state changes only, 200ms; one authored moment when the sign name resolves from blur.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

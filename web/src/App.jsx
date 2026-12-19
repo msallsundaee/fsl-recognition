@@ -80,7 +80,7 @@ function Screen({ info }) {
             {camera === "ok" && socket === "open" && (
               <p className="readout mono">
                 {activity === "recording" ? `recording ${live.sent} / ${info.frames}`
-                  : activity === "analysing" && live.sent ? `replay ${live.processed} / ${info.frames}`
+                  : activity === "analysing" && live.sent ? `tracking ${live.processed} / ${info.frames}`
                   : `${live.readout.points} landmarks · ${live.readout.fps} fps`}
               </p>
             )}

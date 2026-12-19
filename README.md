@@ -97,22 +97,24 @@ The preprocessing, graph and model are imported from `multimodal/`, not copied, 
 Before you press anything, the browser sends camera frames to the server one at a time and draws the landmarks it gets back (55 body and hand points, 29 face points) on the frame they were measured from. That is the skeleton you see.
 
 1. **Space.** A count of `countdown_seconds`.
-2. **Recording, 3.3 seconds.** The browser keeps exactly 100 frames, one every 1/`clip_fps` seconds, so a capture spans the same time as a training clip. Nothing is analysed yet: the tracker goes on following the live picture, so the skeleton stays on the signer and the picture stays live on any machine.
-3. **Analysing.** The 100 recorded frames go to the server. The tracker restarts, as it does for each dataset video, and tracks them one after another with the extraction settings of the thesis. The screen replays each frame with its landmarks as it is done and counts "Tracking frame N of 100".
+2. **Recording, 3.3 seconds.** The browser takes exactly 100 frames, one every 1/`clip_fps` seconds, so a capture spans the same time as a training clip. Each frame goes to the server as soon as it is taken, over a second connection that has its own tracker. That tracker starts fresh, as it does for each dataset video, and tracks the clip's frames one after another with the extraction settings of the thesis.
+3. **Analysing.** Whatever the clip tracker has not reached yet when recording ends, it finishes now; the screen counts "Tracking frame N of 100".
 4. **Result.** The landmarks are normalised, bones are built, the three-stream model runs once, and the top five signs appear.
 
-Every one of the 100 frames is tracked, in order, by one tracker. Nothing is skipped or filled in, on a slow machine or a fast one.
+All the while, the first connection keeps tracking the live picture, so the skeleton never leaves the signer. Every one of the 100 clip frames is tracked, in order, by the clip's own tracker. Nothing is skipped or filled in, on a slow machine or a fast one. The live skeleton is only for the screen; the model never sees it.
+
+On a machine without a graphics card the two trackers share the processor: on the 2018 laptop this was built on, the live skeleton dropped to about 5 updates a second during a capture and the result came about 20 s after signing started. On a faster machine both are quicker.
 
 The numbers beside the signs are model scores (softmax shares). They rank the signs; they are not calibrated confidence, and the screen says so.
 
 ## Speed: what to expect and what to report
 
-The wait in step 3 is the tracker's speed on that machine and nothing else: 100 frames times the time to track one frame, plus about a second for the model on a CPU (much less on a GPU).
+The wait in step 3 is the tracker's speed on that machine: 100 frames times the time to track one frame while the live tracker runs beside it, less the 3.3 s already spent while signing, plus about a second for the model on a CPU (much less on a GPU).
 
 | Machine | Tracking one frame | Wait after signing |
 |---|---|---|
-| 2018 six-core laptop, CPU only (where this was built) | 60 to 110 ms | 6 to 11 s |
-| Your machine | read the "fps" number at the top left of the camera while idle | about 100 divided by that number, in seconds |
+| 2018 six-core laptop, CPU only (where this was built) | 60 to 110 ms | about 15 s, with two trackers sharing the processor |
+| Your machine | read the "fps" number at the top left of the camera while idle | up to twice 100 divided by that number, in seconds, minus the 3.3 s of signing |
 
 The idle picture is redrawn each time a frame is tracked, so on a slow machine it looks choppy (8 to 12 fps here) though the skeleton stays on the hands. If the wait is too long on the demo machine, close other heavy programs first; one stuck background job cost more than half the speed while this was being built. Please report the fps number and the wait back to the team.
 

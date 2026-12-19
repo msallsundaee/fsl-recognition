@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const socketUrl = () => `${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/ws`;
 const SEND_WIDTH = 640;
 
 export function useLive(info) {
@@ -20,7 +21,7 @@ export function useLive(info) {
   const [result, setResult] = useState(null);
   const [error, setError] = useState(null);
   // Mutable, shared by the callbacks below without re-creating them.
-  const s = useRef({ ws: null, pending: 0, capturing: false, busy: false, cancel: false, last: 0, fps: 0,
+  const s = useRef({ ws: null, clip: null, pending: 0, busy: false, cancel: false, last: 0, fps: 0,
                      sent: [], drawing: Promise.resolve(), canvas: document.createElement("canvas"), alive: true }).current;
 
   const grab = useCallback(() => {
@@ -35,11 +36,10 @@ export function useLive(info) {
   // Preview: one frame out, wait for its landmarks, then the next. The server sets the pace.
   const preview = useCallback(async () => {
     const v = video.current;
-    if (s.capturing || s.pending > 0 || s.ws?.readyState !== WebSocket.OPEN || !v?.videoWidth) return;
+    if (s.pending > 0 || s.ws?.readyState !== WebSocket.OPEN || !v?.videoWidth) return;
     s.pending++;
-    // While a capture is being recorded, follow it with the frame just recorded.
-    const blob = s.clip?.at(-1) ?? (await grab());
-    if (s.capturing || s.ws?.readyState !== WebSocket.OPEN) return void s.pending--;
+    const blob = await grab();
+    if (s.ws?.readyState !== WebSocket.OPEN) return void s.pending--;
     s.ws.send(blob);
     s.sent.push(blob);
   }, [s, grab]);
@@ -97,7 +97,7 @@ export function useLive(info) {
 
   const connect = useCallback(() => {
     if (!s.alive) return;
-    const ws = new WebSocket(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/ws`);
+    const ws = new WebSocket(socketUrl());
     s.ws = ws;
     ws.onopen = () => { s.pending = 0; s.sent = []; setSocket("open"); preview(); };
     ws.onmessage = (event) => {
@@ -107,23 +107,11 @@ export function useLive(info) {
         const blob = s.sent.shift();
         s.drawing = s.drawing.then(() => draw(message, blob)); // one at a time, in order
         setTracked(message.tracked);
-        if (message.captured) setProcessed(message.captured);
-        preview();
-      } else if (message.type === "result") {
-        setResult(message);
-        s.capturing = s.busy = false;
-        s.pending = 0;
-        setActivity("idle");
         preview();
       }
     };
     ws.onclose = () => {
-      // A capture cannot survive a dropped connection; go back to idle and reconnect.
-      s.capturing = s.busy = false;
-      s.clip = null;
-      s.cancel = true;
       if (overlay.current) overlay.current.width = 0; // back to the plain camera view
-      setActivity("idle");
       setSocket("closed");
       setTimeout(connect, 2000);
     };
@@ -156,13 +144,14 @@ export function useLive(info) {
     };
   }, [s, openCamera, connect]);
 
+  // Ends a capture, finished or not. Closing its connection makes the server drop the clip.
   const stop = useCallback(() => {
-    if (s.capturing && s.ws?.readyState === WebSocket.OPEN) s.ws.send("cancel");
-    s.capturing = s.busy = false;
+    const clip = s.clip;
     s.clip = null;
+    clip?.close();
+    s.busy = false;
     setActivity("idle");
-    preview();
-  }, [s, preview]);
+  }, [s]);
 
   const capture = useCallback(async () => {
     if (s.busy || s.ws?.readyState !== WebSocket.OPEN || !video.current?.videoWidth) return;
@@ -173,41 +162,45 @@ export function useLive(info) {
     setSent(0);
     setProcessed(0);
     setActivity("countdown");
+    // The clip gets its own connection, so its own tracker on the server: the live skeleton goes on
+    // over the main one while the recorded frames are tracked in order, as a dataset video is.
+    const clip = (s.clip = new WebSocket(socketUrl()));
+    const opened = new Promise((resolve) => { clip.onopen = clip.onerror = resolve; });
+    clip.onmessage = (event) => {
+      const message = JSON.parse(event.data);
+      if (message.type === "landmarks") setProcessed(message.captured ?? 0);
+      else if (message.type === "result" && s.clip === clip) { setResult(message); stop(); }
+    };
+    clip.onclose = () => {
+      if (s.clip !== clip) return; // closed on purpose
+      setError("The connection to the recogniser was lost. Capture again.");
+      stop();
+    };
     for (let n = info.countdown_seconds; n > 0; n--) {
       setCount(n);
       await sleep(1000);
-      if (s.cancel) return stop();
+      if (s.cancel || s.clip !== clip) return stop();
     }
+    await opened;
+    if (clip.readyState !== WebSocket.OPEN) return stop();
+    clip.send("start");
     setActivity("recording");
-    // Recording only keeps the frames. The tracker goes on following the live picture, so the
-    // skeleton stays on the signer however slow the machine is.
     // Frame i is taken at start + i / clip_fps, so a clip always spans the same time as a training video.
-    s.clip = [];
+    // Each frame goes to the server as soon as it is taken, so tracking starts while the person signs.
     const interval = 1000 / info.clip_fps;
     const start = performance.now();
     for (let i = 0; i < info.frames; i++) {
       await sleep(Math.max(0, start + i * interval - performance.now()));
       const blob = await grab();
-      if (s.cancel || !s.clip) return stop();
-      s.clip.push(blob);
+      if (s.cancel || s.clip !== clip) return stop();
+      clip.send(blob);
       setSent(i + 1);
     }
-    // Now the recorded frames are tracked one after another, as a dataset video is, and each is
-    // shown with its graph as it is done: a replay of what the model is given.
-    const clip = s.clip;
-    s.clip = null;
-    if (s.ws?.readyState !== WebSocket.OPEN) return stop();
-    s.capturing = true;
     setActivity("analysing");
-    s.ws.send("start");
-    for (const blob of clip) {
-      s.pending++;
-      s.ws.send(blob);
-      s.sent.push(blob);
-    }
   }, [s, info, grab, stop]);
 
   const cancel = useCallback(() => { if (s.busy && !s.uploading) s.cancel = true; }, [s]);
+  useEffect(() => () => s.clip?.close(), [s]); // leaving the page ends a capture
 
   const upload = useCallback(async (file) => {
     if (s.busy || !file) return;

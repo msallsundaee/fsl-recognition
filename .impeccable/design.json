@@ -1,0 +1,684 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-19T04:03:36+00:00",
+  "title": "Design System: FSL Sign Recognition",
+  "extensions": {
+    "colorMeta": {
+      "bg": {
+        "role": "neutral",
+        "displayName": "Ground",
+        "tonalRamp": [
+          "oklch(15% 0.004 286)",
+          "oklch(27% 0.006 286)",
+          "oklch(39% 0.008 286)",
+          "oklch(51% 0.008 286)",
+          "oklch(63% 0.007 286)",
+          "oklch(75% 0.005 286)",
+          "oklch(86% 0.003 286)",
+          "oklch(95% 0.001 286)"
+        ]
+      },
+      "bg-dark": {
+        "role": "neutral",
+        "displayName": "Ground, dark theme",
+        "tonalRamp": [
+          "oklch(15% 0.004 286)",
+          "oklch(27% 0.006 286)",
+          "oklch(39% 0.008 286)",
+          "oklch(51% 0.008 286)",
+          "oklch(63% 0.007 286)",
+          "oklch(75% 0.005 286)",
+          "oklch(86% 0.003 286)",
+          "oklch(95% 0.001 286)"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Panel",
+        "tonalRamp": [
+          "oklch(15% 0.004 286)",
+          "oklch(27% 0.006 286)",
+          "oklch(39% 0.008 286)",
+          "oklch(51% 0.008 286)",
+          "oklch(63% 0.007 286)",
+          "oklch(75% 0.005 286)",
+          "oklch(86% 0.003 286)",
+          "oklch(95% 0.001 286)"
+        ]
+      },
+      "panel-dark": {
+        "role": "neutral",
+        "displayName": "Panel, dark theme",
+        "tonalRamp": [
+          "oklch(15% 0.004 286)",
+          "oklch(27% 0.006 286)",
+          "oklch(39% 0.008 286)",
+          "oklch(51% 0.008 286)",
+          "oklch(63% 0.007 286)",
+          "oklch(75% 0.005 286)",
+          "oklch(86% 0.003 286)",
+          "oklch(95% 0.001 286)"
+        ]
+      },
+      "stage": {
+        "role": "neutral",
+        "displayName": "Stage",
+        "tonalRamp": [
+          "oklch(15% 0.004 286)",
+          "oklch(27% 0.006 286)",
+          "oklch(39% 0.008 286)",
+          "oklch(51% 0.008 286)",
+          "oklch(63% 0.007 286)",
+          "oklch(75% 0.005 286)",
+          "oklch(86% 0.003 286)",
+          "oklch(95% 0.001 286)"
+        ]
+      },
+      "stage-dark": {
+        "role": "neutral",
+        "displayName": "Stage, dark theme",
+        "tonalRamp": [
+          "oklch(15% 0.004 286)",
+          "oklch(27% 0.006 286)",
+          "oklch(39% 0.008 286)",
+          "oklch(51% 0.008 286)",
+          "oklch(63% 0.007 286)",
+          "oklch(75% 0.005 286)",
+          "oklch(86% 0.003 286)",
+          "oklch(95% 0.001 286)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "tonalRamp": [
+          "oklch(15% 0.004 286)",
+          "oklch(27% 0.006 286)",
+          "oklch(39% 0.008 286)",
+          "oklch(51% 0.008 286)",
+          "oklch(63% 0.007 286)",
+          "oklch(75% 0.005 286)",
+          "oklch(86% 0.003 286)",
+          "oklch(95% 0.001 286)"
+        ]
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Ink, dark theme",
+        "tonalRamp": [
+          "oklch(15% 0.004 286)",
+          "oklch(27% 0.006 286)",
+          "oklch(39% 0.008 286)",
+          "oklch(51% 0.008 286)",
+          "oklch(63% 0.007 286)",
+          "oklch(75% 0.005 286)",
+          "oklch(86% 0.003 286)",
+          "oklch(95% 0.001 286)"
+        ]
+      },
+      "mute": {
+        "role": "neutral",
+        "displayName": "Mute",
+        "tonalRamp": [
+          "oklch(15% 0.004 286)",
+          "oklch(27% 0.006 286)",
+          "oklch(39% 0.008 286)",
+          "oklch(51% 0.008 286)",
+          "oklch(63% 0.007 286)",
+          "oklch(75% 0.005 286)",
+          "oklch(86% 0.003 286)",
+          "oklch(95% 0.001 286)"
+        ]
+      },
+      "mute-dark": {
+        "role": "neutral",
+        "displayName": "Mute, dark theme",
+        "tonalRamp": [
+          "oklch(15% 0.004 286)",
+          "oklch(27% 0.006 286)",
+          "oklch(39% 0.008 286)",
+          "oklch(51% 0.008 286)",
+          "oklch(63% 0.007 286)",
+          "oklch(75% 0.005 286)",
+          "oklch(86% 0.003 286)",
+          "oklch(95% 0.001 286)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "tonalRamp": [
+          "oklch(15% 0.004 286)",
+          "oklch(27% 0.006 286)",
+          "oklch(39% 0.008 286)",
+          "oklch(51% 0.008 286)",
+          "oklch(63% 0.007 286)",
+          "oklch(75% 0.005 286)",
+          "oklch(86% 0.003 286)",
+          "oklch(95% 0.001 286)"
+        ]
+      },
+      "line-dark": {
+        "role": "neutral",
+        "displayName": "Line, dark theme",
+        "tonalRamp": [
+          "oklch(15% 0.004 286)",
+          "oklch(27% 0.006 286)",
+          "oklch(39% 0.008 286)",
+          "oklch(51% 0.008 286)",
+          "oklch(63% 0.007 286)",
+          "oklch(75% 0.005 286)",
+          "oklch(86% 0.003 286)",
+          "oklch(95% 0.001 286)"
+        ]
+      },
+      "blue": {
+        "role": "primary",
+        "displayName": "Signal Blue",
+        "tonalRamp": [
+          "oklch(15% 0.086 255)",
+          "oklch(27% 0.143 255)",
+          "oklch(39% 0.19 255)",
+          "oklch(51% 0.19 255)",
+          "oklch(63% 0.171 255)",
+          "oklch(75% 0.124 255)",
+          "oklch(86% 0.072 255)",
+          "oklch(95% 0.03 255)"
+        ]
+      },
+      "blue-dark": {
+        "role": "primary",
+        "displayName": "Signal Blue, dark theme",
+        "tonalRamp": [
+          "oklch(15% 0.086 255)",
+          "oklch(27% 0.143 255)",
+          "oklch(39% 0.19 255)",
+          "oklch(51% 0.19 255)",
+          "oklch(63% 0.171 255)",
+          "oklch(75% 0.124 255)",
+          "oklch(86% 0.072 255)",
+          "oklch(95% 0.03 255)"
+        ]
+      },
+      "mark": {
+        "role": "primary",
+        "displayName": "Signal Blue (tracking mark)",
+        "tonalRamp": [
+          "oklch(15% 0.086 255)",
+          "oklch(27% 0.143 255)",
+          "oklch(39% 0.19 255)",
+          "oklch(51% 0.19 255)",
+          "oklch(63% 0.171 255)",
+          "oklch(75% 0.124 255)",
+          "oklch(86% 0.072 255)",
+          "oklch(95% 0.03 255)"
+        ]
+      },
+      "mark-dark": {
+        "role": "primary",
+        "displayName": "Signal Blue (tracking mark), dark theme",
+        "tonalRamp": [
+          "oklch(15% 0.086 255)",
+          "oklch(27% 0.143 255)",
+          "oklch(39% 0.19 255)",
+          "oklch(51% 0.19 255)",
+          "oklch(63% 0.171 255)",
+          "oklch(75% 0.124 255)",
+          "oklch(86% 0.072 255)",
+          "oklch(95% 0.03 255)"
+        ]
+      },
+      "action": {
+        "role": "primary",
+        "displayName": "Signal Blue (action)",
+        "tonalRamp": [
+          "oklch(15% 0.086 255)",
+          "oklch(27% 0.143 255)",
+          "oklch(39% 0.19 255)",
+          "oklch(51% 0.19 255)",
+          "oklch(63% 0.171 255)",
+          "oklch(75% 0.124 255)",
+          "oklch(86% 0.072 255)",
+          "oklch(95% 0.03 255)"
+        ]
+      },
+      "action-dark": {
+        "role": "primary",
+        "displayName": "Signal Blue (action), dark theme",
+        "tonalRamp": [
+          "oklch(15% 0.004 286)",
+          "oklch(27% 0.006 286)",
+          "oklch(39% 0.008 286)",
+          "oklch(51% 0.008 286)",
+          "oklch(63% 0.007 286)",
+          "oklch(75% 0.005 286)",
+          "oklch(86% 0.003 286)",
+          "oklch(95% 0.001 286)"
+        ]
+      },
+      "action-hover": {
+        "role": "primary",
+        "displayName": "Action Hover",
+        "tonalRamp": [
+          "oklch(15% 0.086 255)",
+          "oklch(27% 0.143 255)",
+          "oklch(39% 0.19 255)",
+          "oklch(51% 0.19 255)",
+          "oklch(63% 0.171 255)",
+          "oklch(75% 0.124 255)",
+          "oklch(86% 0.072 255)",
+          "oklch(95% 0.03 255)"
+        ]
+      },
+      "action-hover-dark": {
+        "role": "primary",
+        "displayName": "Action Hover, dark theme",
+        "tonalRamp": [
+          "oklch(15% 0.004 286)",
+          "oklch(27% 0.006 286)",
+          "oklch(39% 0.008 286)",
+          "oklch(51% 0.008 286)",
+          "oklch(63% 0.007 286)",
+          "oklch(75% 0.005 286)",
+          "oklch(86% 0.003 286)",
+          "oklch(95% 0.001 286)"
+        ]
+      },
+      "action-ink": {
+        "role": "neutral",
+        "displayName": "Action Ink",
+        "tonalRamp": [
+          "oklch(15% 0.004 286)",
+          "oklch(27% 0.006 286)",
+          "oklch(39% 0.008 286)",
+          "oklch(51% 0.008 286)",
+          "oklch(63% 0.007 286)",
+          "oklch(75% 0.005 286)",
+          "oklch(86% 0.003 286)",
+          "oklch(95% 0.001 286)"
+        ]
+      },
+      "action-ink-dark": {
+        "role": "neutral",
+        "displayName": "Action Ink, dark theme",
+        "tonalRamp": [
+          "oklch(15% 0.004 286)",
+          "oklch(27% 0.006 286)",
+          "oklch(39% 0.008 286)",
+          "oklch(51% 0.008 286)",
+          "oklch(63% 0.007 286)",
+          "oklch(75% 0.005 286)",
+          "oklch(86% 0.003 286)",
+          "oklch(95% 0.001 286)"
+        ]
+      },
+      "ok": {
+        "role": "secondary",
+        "displayName": "Tracked Green",
+        "tonalRamp": [
+          "oklch(15% 0.068 153)",
+          "oklch(27% 0.112 153)",
+          "oklch(39% 0.15 153)",
+          "oklch(51% 0.15 153)",
+          "oklch(63% 0.135 153)",
+          "oklch(75% 0.098 153)",
+          "oklch(86% 0.057 153)",
+          "oklch(95% 0.024 153)"
+        ]
+      },
+      "ok-dark": {
+        "role": "secondary",
+        "displayName": "Tracked Green, dark theme",
+        "tonalRamp": [
+          "oklch(15% 0.068 153)",
+          "oklch(27% 0.112 153)",
+          "oklch(39% 0.15 153)",
+          "oklch(51% 0.15 153)",
+          "oklch(63% 0.135 153)",
+          "oklch(75% 0.098 153)",
+          "oklch(86% 0.057 153)",
+          "oklch(95% 0.024 153)"
+        ]
+      },
+      "part": {
+        "role": "secondary",
+        "displayName": "Partial Amber",
+        "tonalRamp": [
+          "oklch(15% 0.063 68)",
+          "oklch(27% 0.105 68)",
+          "oklch(39% 0.14 68)",
+          "oklch(51% 0.14 68)",
+          "oklch(63% 0.126 68)",
+          "oklch(75% 0.091 68)",
+          "oklch(86% 0.053 68)",
+          "oklch(95% 0.022 68)"
+        ]
+      },
+      "part-dark": {
+        "role": "secondary",
+        "displayName": "Partial Amber, dark theme",
+        "tonalRamp": [
+          "oklch(15% 0.063 95)",
+          "oklch(27% 0.105 95)",
+          "oklch(39% 0.14 95)",
+          "oklch(51% 0.14 95)",
+          "oklch(63% 0.126 95)",
+          "oklch(75% 0.091 95)",
+          "oklch(86% 0.053 95)",
+          "oklch(95% 0.022 95)"
+        ]
+      },
+      "bad": {
+        "role": "secondary",
+        "displayName": "Lost Red",
+        "tonalRamp": [
+          "oklch(15% 0.077 27)",
+          "oklch(27% 0.128 27)",
+          "oklch(39% 0.17 27)",
+          "oklch(51% 0.17 27)",
+          "oklch(63% 0.153 27)",
+          "oklch(75% 0.111 27)",
+          "oklch(86% 0.065 27)",
+          "oklch(95% 0.027 27)"
+        ]
+      },
+      "bad-dark": {
+        "role": "secondary",
+        "displayName": "Lost Red, dark theme",
+        "tonalRamp": [
+          "oklch(15% 0.077 27)",
+          "oklch(27% 0.128 27)",
+          "oklch(39% 0.17 27)",
+          "oklch(51% 0.17 27)",
+          "oklch(63% 0.153 27)",
+          "oklch(75% 0.111 27)",
+          "oklch(86% 0.065 27)",
+          "oklch(95% 0.027 27)"
+        ]
+      },
+      "notice-bg": {
+        "role": "secondary",
+        "displayName": "Notice Amber (ground)",
+        "tonalRamp": [
+          "oklch(15% 0.063 95)",
+          "oklch(27% 0.105 95)",
+          "oklch(39% 0.14 95)",
+          "oklch(51% 0.14 95)",
+          "oklch(63% 0.126 95)",
+          "oklch(75% 0.091 95)",
+          "oklch(86% 0.053 95)",
+          "oklch(95% 0.022 95)"
+        ]
+      },
+      "notice-bg-dark": {
+        "role": "secondary",
+        "displayName": "Notice Amber (ground), dark theme",
+        "tonalRamp": [
+          "oklch(15% 0.063 95)",
+          "oklch(27% 0.105 95)",
+          "oklch(39% 0.14 95)",
+          "oklch(51% 0.14 95)",
+          "oklch(63% 0.126 95)",
+          "oklch(75% 0.091 95)",
+          "oklch(86% 0.053 95)",
+          "oklch(95% 0.022 95)"
+        ]
+      },
+      "notice": {
+        "role": "secondary",
+        "displayName": "Notice Amber",
+        "tonalRamp": [
+          "oklch(15% 0.063 95)",
+          "oklch(27% 0.105 95)",
+          "oklch(39% 0.14 95)",
+          "oklch(51% 0.14 95)",
+          "oklch(63% 0.126 95)",
+          "oklch(75% 0.091 95)",
+          "oklch(86% 0.053 95)",
+          "oklch(95% 0.022 95)"
+        ]
+      },
+      "notice-dark": {
+        "role": "secondary",
+        "displayName": "Notice Amber, dark theme",
+        "tonalRamp": [
+          "oklch(15% 0.063 95)",
+          "oklch(27% 0.105 95)",
+          "oklch(39% 0.14 95)",
+          "oklch(51% 0.14 95)",
+          "oklch(63% 0.126 95)",
+          "oklch(75% 0.091 95)",
+          "oklch(86% 0.053 95)",
+          "oklch(95% 0.022 95)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The sign name or the state word in its place. Rendered at min(6rem, 15cqi) of the result column."
+      },
+      "display-long": {
+        "displayName": "Display, long",
+        "purpose": "The same slot for names over 12 characters. Rendered at min(3.5rem, 9cqi)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Stage messages at 600; ranked alternatives at 400."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "The capture button at 500; the popover heading at 600."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default text, header and rank line."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Facts line, popover rows, keycaps, notice pill."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Tracking labels, pipeline line, stage readout."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Measured values only: scores, frame and landmark counts, frame rate."
+      }
+    },
+    "shadows": [
+      {
+        "name": "popover",
+        "value": "0 12px 40px rgba(0, 0, 0, 0.14)",
+        "purpose": "The Model popover, light theme. The only elevation."
+      },
+      {
+        "name": "popover-dark",
+        "value": "0 12px 40px rgba(0, 0, 0, 0.6)",
+        "purpose": "The Model popover, dark theme."
+      },
+      {
+        "name": "over-video-text",
+        "value": "0 4px 24px rgba(0, 0, 0, 0.45)",
+        "purpose": "Text shadow keeping the white countdown numeral readable on the camera image."
+      }
+    ],
+    "motion": [
+      {
+        "name": "state",
+        "value": "200ms",
+        "purpose": "Colour and border transitions on hover and state change."
+      },
+      {
+        "name": "press",
+        "value": "transform 120ms, scale(0.985)",
+        "purpose": "The primary button under the pointer."
+      },
+      {
+        "name": "progress",
+        "value": "width 80ms linear",
+        "purpose": "The capture progress line, one step per frame."
+      },
+      {
+        "name": "ease-resolve",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Easing of the one authored moment."
+      },
+      {
+        "name": "resolve",
+        "value": "520ms from opacity 0, blur(14px), translateY(0.375rem)",
+        "purpose": "A new top sign arriving. Off under reduced motion."
+      },
+      {
+        "name": "follow",
+        "value": "420ms from opacity 0, translateY(0.25rem); delays 120ms + 50ms per row",
+        "purpose": "The alternatives following the sign. Off under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow",
+        "value": "max-width: 60rem"
+      },
+      {
+        "name": "projector",
+        "value": "min-width: 106rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Capture Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one primary action on the screen, with its shortcut as a keycap.",
+      "html": "<button class=\"ds-primary\">Capture a sign <kbd class=\"ds-kbd\">Space</kbd></button>",
+      "css": ".ds-primary { display: flex; align-items: center; justify-content: space-between; width: 100%; min-width: 22rem; padding: 1rem 1.75rem; border: 0; border-radius: 980px; background: var(--action, #0071e3); color: var(--action-ink, #fff); font: 500 1.3125rem/1.47 -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter Variable', 'Segoe UI', sans-serif; cursor: pointer; transition: background 200ms, transform 120ms; } .ds-primary:hover { background: var(--action-hover, #0077ed); } .ds-primary:active { transform: scale(0.985); } .ds-primary:focus-visible { outline: 3px solid var(--blue, #0071e3); outline-offset: 3px; } .ds-kbd { padding: 1px 0.625rem; border: 1px solid currentColor; border-radius: 0.375rem; font: inherit; font-size: 0.9375rem; opacity: 0.8; }"
+    },
+    {
+      "name": "Quiet Button (Cancel)",
+      "kind": "button",
+      "refersTo": "button-primary-quiet",
+      "description": "Replaces the primary during a capture. Never blue.",
+      "html": "<button class=\"ds-quiet\">Cancel <kbd class=\"ds-quiet-kbd\">Esc</kbd></button>",
+      "css": ".ds-quiet { display: flex; align-items: center; justify-content: space-between; width: 100%; min-width: 22rem; padding: 1rem 1.75rem; border: 0; border-radius: 980px; background: var(--panel, #f5f5f7); color: var(--ink, #1d1d1f); font: 500 1.3125rem/1.47 -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter Variable', 'Segoe UI', sans-serif; cursor: pointer; transition: background 200ms, transform 120ms; } .ds-quiet:hover { background: var(--line, #d2d2d7); } .ds-quiet:active { transform: scale(0.985); } .ds-quiet:focus-visible { outline: 3px solid var(--blue, #0071e3); outline-offset: 3px; } .ds-quiet-kbd { padding: 1px 0.625rem; border: 1px solid currentColor; border-radius: 0.375rem; font: inherit; font-size: 0.9375rem; opacity: 0.8; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "A recovery action inside a stage message.",
+      "html": "<button class=\"ds-secondary\">Try again</button>",
+      "css": ".ds-secondary { padding: 0.5rem 1.125rem; border: 1px solid var(--line, #d2d2d7); border-radius: 980px; background: var(--bg, #fff); color: var(--ink, #1d1d1f); font: 400 1rem/1.47 -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter Variable', 'Segoe UI', sans-serif; white-space: nowrap; cursor: pointer; transition: border-color 200ms; } .ds-secondary:hover { border-color: var(--mute, #6e6e73); } .ds-secondary:focus-visible { outline: 3px solid var(--blue, #0071e3); outline-offset: 3px; }"
+    },
+    {
+      "name": "Header",
+      "kind": "nav",
+      "refersTo": "link",
+      "description": "Title, model name, the standing notice pill, then plain text links.",
+      "html": "<div class=\"ds-header\"><strong class=\"ds-header-title\">FSL Sign Recognition</strong><span class=\"ds-header-model\">MFT-GCN</span><span class=\"ds-notice\">Placeholder model. Predictions are not real.</span><span class=\"ds-nav\"><button class=\"ds-link\">Recorded clip</button><button class=\"ds-link\">Model</button><button class=\"ds-link\">Dark</button></span></div>",
+      "css": ".ds-header { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; min-height: 3.5rem; padding: 0.5rem 2.75rem; border-bottom: 1px solid var(--line, #d2d2d7); background: var(--bg, #fff); color: var(--ink, #1d1d1f); font: 400 1.0625rem/1.47 -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter Variable', 'Segoe UI', sans-serif; } .ds-header-title { font-weight: 600; } .ds-header-model { color: var(--mute, #6e6e73); } .ds-notice { margin-left: 1rem; padding: 0.25rem 0.875rem; border-radius: 980px; background: var(--notice-bg, #fff4ce); color: var(--notice, #6b4e00); font-size: 0.9375rem; font-weight: 500; } .ds-nav { display: flex; gap: 1.75rem; margin-left: auto; } .ds-link { padding: 0.25rem 0; border: 0; background: none; color: var(--mute, #6e6e73); font: inherit; cursor: pointer; transition: color 200ms; } .ds-link:hover { color: var(--ink, #1d1d1f); } .ds-link:focus-visible { outline: 3px solid var(--blue, #0071e3); outline-offset: 3px; }"
+    },
+    {
+      "name": "Camera Stage",
+      "kind": "custom",
+      "refersTo": "stage",
+      "description": "The clipped camera surface with its readout pill, progress line and recording ring.",
+      "html": "<div class=\"ds-stage\"><p class=\"ds-readout\">frame 62 / 100</p><div class=\"ds-progress\"><i></i></div></div>",
+      "css": ".ds-stage { position: relative; width: 26rem; aspect-ratio: 4 / 3; margin: 6px; overflow: hidden; border-radius: 1.375rem; background: var(--stage, #e8e8ed); outline: 3px solid var(--mark, #0071e3); outline-offset: 3px; } .ds-readout { position: absolute; top: 1rem; left: 1.125rem; margin: 0; padding: 0.3rem 0.8rem; border-radius: 980px; background: var(--bg, #fff); color: var(--mute, #6e6e73); font: 400 0.875rem/1.47 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; } .ds-progress { position: absolute; right: 1.125rem; bottom: 1rem; left: 1.125rem; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.5); } .ds-progress i { display: block; width: 62%; height: 100%; border-radius: 2px; background: var(--mark, #0071e3); }"
+    },
+    {
+      "name": "Tracking Row",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Three cells under the stage; a filled, half-filled or hollow dot carries the state.",
+      "html": "<dl class=\"ds-tracking\"><div><dt>Hands · 42 points</dt><dd data-level=\"part\">One hand</dd></div><div><dt>Body · 13 points</dt><dd data-level=\"on\">Tracked</dd></div><div><dt>Face · 29 points</dt><dd data-level=\"off\">Not found</dd></div></dl>",
+      "css": ".ds-tracking { display: grid; grid-template-columns: repeat(3, 1fr); width: 30rem; margin: 0; color: var(--ink, #1d1d1f); font: 400 1.0625rem/1.47 -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter Variable', 'Segoe UI', sans-serif; } .ds-tracking div { padding: 0 1.375rem; border-left: 1px solid var(--line, #d2d2d7); } .ds-tracking div:first-child { padding-left: 0.25rem; border-left: 0; } .ds-tracking dt { color: var(--mute, #6e6e73); font-size: 0.875rem; } .ds-tracking dd { display: flex; align-items: center; gap: 0.5rem; margin: 0; font-size: 1.25rem; font-weight: 600; } .ds-tracking dd::before { content: ''; width: 0.5rem; height: 0.5rem; border: 2px solid var(--line, #d2d2d7); border-radius: 50%; } .ds-tracking dd[data-level='on']::before { border-color: var(--ok, #1e9e57); background: var(--ok, #1e9e57); } .ds-tracking dd[data-level='part']::before { border-color: var(--part, #b26a00); background: linear-gradient(90deg, var(--part, #b26a00) 50%, transparent 50%); } .ds-tracking dd[data-level='off']::before { border-color: var(--bad, #b3261e); } .ds-tracking dd[data-level='off'] { color: var(--mute, #6e6e73); }"
+    },
+    {
+      "name": "Ranked Result",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "The one large line, its rank line, and ruled alternatives with mono scores.",
+      "html": "<div class=\"ds-result\"><p class=\"ds-sign\">Salamat</p><p class=\"ds-rank\">Ranked first of 105 signs · model score <span class=\"ds-mono\">0.81</span></p><ol class=\"ds-others\"><li><span class=\"ds-n\">2</span><span>Good afternoon</span><span class=\"ds-mono\">0.09</span></li><li><span class=\"ds-n\">3</span><span>Thank you</span><span class=\"ds-mono\">0.04</span></li></ol></div>",
+      "css": ".ds-result { width: 34rem; color: var(--ink, #1d1d1f); font: 400 1.0625rem/1.47 -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter Variable', 'Segoe UI', sans-serif; } .ds-sign { margin: 0; font-size: 6rem; font-weight: 600; line-height: 1; letter-spacing: -0.035em; } .ds-rank { margin: 0.875rem 0 2rem; color: var(--mute, #6e6e73); } .ds-mono { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; } .ds-others { margin: 0; padding: 0; list-style: none; } .ds-others li { display: grid; grid-template-columns: 2rem 1fr auto; align-items: baseline; padding: 0.8rem 0; border-top: 1px solid var(--line, #d2d2d7); font-size: 1.5rem; } .ds-n { color: var(--mute, #6e6e73); font-size: 1.0625rem; } .ds-others .ds-mono { color: var(--mute, #6e6e73); font-size: 1.1875rem; }"
+    },
+    {
+      "name": "Model Popover",
+      "kind": "card",
+      "refersTo": "popover",
+      "description": "The only floating surface: label and value rows under a title.",
+      "html": "<div class=\"ds-details\"><h2>Placeholder model</h2><p>No trained checkpoint is set, so the network has random weights.</p><dl><div><dt>Classes</dt><dd>105</dd></div><div><dt>Clip</dt><dd>100 frames at 30 fps (3.3 s)</dd></div></dl></div>",
+      "css": ".ds-details { width: 27rem; padding: 1.5rem; border: 1px solid var(--line, #d2d2d7); border-radius: 1.125rem; background: var(--bg, #fff); color: var(--ink, #1d1d1f); box-shadow: var(--shadow, 0 12px 40px rgba(0, 0, 0, 0.14)); font: 400 0.9375rem/1.47 -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter Variable', 'Segoe UI', sans-serif; } .ds-details h2 { margin: 0; font-size: 1.3125rem; font-weight: 600; letter-spacing: -0.01em; } .ds-details p { margin: 0.5rem 0 0; color: var(--mute, #6e6e73); } .ds-details dl { margin: 1rem 0 0; } .ds-details dl div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; padding: 0.5rem 0; border-top: 1px solid var(--line, #d2d2d7); } .ds-details dt { color: var(--mute, #6e6e73); } .ds-details dd { margin: 0; font-variant-numeric: tabular-nums; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Quiet Instrument",
+    "overview": "One screen that behaves like a measuring instrument with its casing removed: a camera, the name of one sign, one button. The only technical thing on show is the thing being measured, the tracked landmark graph drawn over the signer. Everything else is plain product interface in the manner the user asked for (\"clean\", \"like the Apple branding\", \"computer vision based\"): a white ground, near-black ink, grey hairlines, pill controls and one blue.\n\nThe page is flat and unboxed. Regions are separated by space and by 1px rules, not by cards. Two things are allowed to be large: the camera stage and the sign name. Everything else is small, grey and quiet so the room reads the answer first. It is built for a projector and a back row, so the whole scale steps up on wide screens and states are carried by shape as well as colour.\n\nLight is the default. A black variant is switchable from the header; it swaps the ground and ink, lifts the blue, and turns the action button light instead of blue. The system explicitly rejects the dark neon computer-vision dashboard of stacked cards.",
+    "keyCharacteristics": [
+      "Two large things (stage, sign name); everything else small and grey.",
+      "One blue, spent on the action and on what the camera tracks.",
+      "Hairline rules and space instead of cards.",
+      "Pills for controls and notices; one large-radius stage.",
+      "Monospace for instrument readings only.",
+      "Sized for a projector: the root font steps to 118.75% above 106rem."
+    ],
+    "rules": [
+      {
+        "name": "The One Blue Rule",
+        "body": "Blue means \"the action\" or \"what the camera is tracking\" and nothing else. Cancel is not the action, so it is never blue.",
+        "section": "colors"
+      },
+      {
+        "name": "The Over-Video Rule",
+        "body": "Marks drawn on top of the camera image do not theme: the landmark graph has white edges and `mark` blue points ringed white (the user's choice), the countdown numeral is white, the progress track is 50% white. The camera picture is the same in both themes, so its overlay is too.",
+        "section": "colors"
+      },
+      {
+        "name": "The Light Button Rule",
+        "body": "In the dark theme the capture button is light (`action-dark`) with black text, not blue. Blue in dark belongs only to tracking marks and focus.",
+        "section": "colors"
+      },
+      {
+        "name": "The Instrument Reading Rule",
+        "body": "Monospace marks a value the machine measured: a score, a frame count, a landmark count, a frame rate. Inline code for a command the operator types is the only other use. Prose, labels and names are never mono.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Loud Line Rule",
+        "body": "Only the display slot is large. Nothing else on the page exceeds 1.5rem except the countdown numeral inside the stage (600, 9rem).",
+        "section": "typography"
+      },
+      {
+        "name": "The Still Button Rule",
+        "body": "The capture button never moves when a result arrives or a name wraps. Reserve height for content; do not let content push the control.",
+        "section": "layout"
+      },
+      {
+        "name": "The One Floating Surface Rule",
+        "body": "A shadow means \"this is temporarily above the page\". Only the popover qualifies.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep one primary pill per screen and put its keyboard shortcut inside it as a keycap.",
+      "Do spend blue only on the action, the landmark points and capture marks (progress, recording ring, focus).",
+      "Do separate regions with space and 1px `line` rules.",
+      "Do carry state with shape as well as colour: filled, half-filled and hollow dots.",
+      "Do write sizes in rem so the projector step above 106rem scales everything together.",
+      "Do reserve height for content that changes so the button stays still.",
+      "Do set measured values in mono with tabular numerals.",
+      "Do keep marks over the camera image white and blue in both themes."
+    ],
+    "donts": [
+      "Don't build the dark neon computer-vision dashboard of stacked cards. The dark theme is a black ground with the same restraint, not a glow.",
+      "Don't box regions in cards. The stage and the popover are the only contained surfaces.",
+      "Don't add a shadow to anything but the popover.",
+      "Don't make Cancel, a link or a status blue.",
+      "Don't add a second large line of type beside the sign name.",
+      "Don't show tracking state by colour alone.",
+      "Don't animate anything on the page except the sign resolving and state transitions, and not at all under reduced motion."
+    ]
+  }
+}

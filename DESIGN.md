@@ -158,7 +158,7 @@ One screen that behaves like a measuring instrument with its casing removed: a c
 
 The page is flat and unboxed. Regions are separated by space and by 1px rules, not by cards. Two things are allowed to be large: the camera stage and the sign name. Everything else is small, grey and quiet so the room reads the answer first. It is built for a projector and a back row, so the whole scale steps up on wide screens and states are carried by shape as well as colour.
 
-Light is the default. A black variant is switchable from the header; it swaps the ground and ink, lifts the blue, and turns the action button light instead of blue. The system explicitly rejects the dark neon computer-vision dashboard of stacked cards.
+Dark is the default (the user's choice). A light variant is switchable from the header; relative to light, dark swaps the ground and ink, lifts the blue, and turns the action button light instead of blue. The system explicitly rejects the dark neon computer-vision dashboard of stacked cards.
 
 **Key Characteristics:**
 - Two large things (stage, sign name); everything else small and grey.

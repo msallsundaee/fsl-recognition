@@ -9,7 +9,7 @@ related_targets: []
 
 Scope: the single screen of the prototype. Mode: Operate.
 Audience and job: one team member signs at a laptop while a defense panel of computing faculty watches a projector. Task: capture one sign, read the ranked result, repeat. Constraints: offline, placeholder model until a checkpoint is set, scores never called confidence.
-Default theme: light, with a dark switch in the header.
+Default theme: dark (the user's choice), with a light switch in the header.
 
 ## Direction contract
 

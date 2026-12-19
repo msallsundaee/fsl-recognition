@@ -112,6 +112,10 @@ class Recognizer:
         self.feeder_args = config["test_feeder_args"]
         self.frames = self.feeder_args["fixed_frame_num"]
         self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        if self.device.type == "cpu":
+            # Measured on a 6-core laptop: one prediction takes about 1.2 s on 1 thread or on 6, but on
+            # 6 threads it slows the landmark tracker running beside it (about 107 ms a frame against 62).
+            torch.set_num_threads(1)
         self.info = dict(placeholder=not self.settings.get("checkpoint"), config=config_path.name,
                          experiment=config["Experiment_name"], device=str(self.device), warnings=[])
 

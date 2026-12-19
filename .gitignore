@@ -1,0 +1,18 @@
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Interface build tools (the built page in web/dist IS committed, so the server needs no Node)
+web/node_modules/
+
+# Trained checkpoints, sign-name lists and load reports are copied in per machine
+models/*
+!models/.gitkeep
+
+.DS_Store
+
+# Design tool working files (sketches, caches); the design record itself is kept
+.impeccable/hook.cache.json
+.impeccable/questions/
+.impeccable/mocks/

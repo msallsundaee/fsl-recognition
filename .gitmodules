@@ -1,0 +1,4 @@
+[submodule "multimodal"]
+	path = multimodal
+	url = https://github.com/JESREAL1JDL7LUSTRE/Multimodal-HFA-GCN-FSL.git
+	branch = development
